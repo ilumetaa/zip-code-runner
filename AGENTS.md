@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Game code in src/game and src/lib/mpServer.ts is imported verbatim from the user zip; do not edit it. tsconfig relaxes noPropertyAccessFromIndexSignature and noUncheckedIndexedAccess so it typechecks unchanged.

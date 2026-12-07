@@ -1,0 +1,210 @@
+/* =====================================================================
+   INVENTORY screen. Reuses the settings panel's steel plate, well groups
+   and buttons (pixel-menu.css); the pixel textures on the slots come from
+   pixelMenu.ts. Text stays on 8px / 16px / 24px for crisp Press Start 2P.
+   ===================================================================== */
+
+#overlay.inventory-open #card,
+#overlay.inventory-open .menu-tip,
+#overlay.inventory-open .menu-embers,
+#overlay.inventory-open .menu-tape { display: none; }
+
+.inv-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  cursor: default;
+  background: #6fb2e8;
+}
+.inv-screen[hidden] { display: none !important; }
+.inv-screen.no3d { background: linear-gradient(#3f8fdc 0 45%, #4f8f3a 45% 100%); }
+
+#invScene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+#invScene.grabbing { cursor: grabbing; }
+.inv-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 62% 55%, transparent 55%, rgba(8, 18, 10, 0.34) 100%);
+}
+
+/* ---------------------------------------------------------------- left UI */
+#invUi {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  bottom: 16px;
+  width: 372px;
+  max-width: calc(100% - 32px);
+  max-height: none;
+  margin: 0;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+}
+#invUi .inv-top { padding: 14px 16px 16px; margin-bottom: 12px; }
+#invUi .inv-top .settings-eyebrow { margin-bottom: 8px; }
+#invUi .inv-top h2 { font-size: 16px; letter-spacing: 1px; text-shadow: 3px 3px 0 #b3401f, 5px 5px 0 #07080c; }
+.inv-scroll { flex: 1 1 auto; min-height: 0; padding: 6px 12px 10px; }
+#invUi .inv-group { margin: 8px 0 14px; padding: 11px 14px 11px; }
+#invArsenal + .inv-help { display: none; }
+#invUi .inv-group:last-child { margin-bottom: 4px; }
+#invCount, #invArsenalCount { color: var(--gold); }
+.inv-help { margin: 12px 0 0; font-size: 8px; line-height: 1.8; color: #6f788c; text-shadow: 2px 2px 0 #07080c; }
+
+.inv-grid {
+  --cell: clamp(66px, 9.4vh, 80px);
+  display: grid;
+  grid-template-columns: repeat(3, var(--cell));
+  justify-content: space-between;
+  gap: 9px 0;
+  padding-top: 8px;
+}
+#invArsenal.drop { outline: 3px dashed var(--gold); outline-offset: 5px; }
+
+.inv-cell {
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: var(--ink);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: element;
+}
+#inventoryPanel .inv-cell > canvas.icon {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+#inventoryPanel .inv-cell.mx > .key {
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  font-size: 8px;
+  line-height: 1;
+  color: #8a93a6;
+  text-shadow: 2px 2px 0 #07080c;
+  pointer-events: none;
+}
+#inventoryPanel .inv-slot.empty > canvas.icon { display: none; }
+#inventoryPanel .inv-slot.empty.mx > .key { color: #4b5366; }
+#inventoryPanel .inv-slot.empty::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  background: #3a4152;
+  box-shadow: 0 0 0 2px #07080c;
+  opacity: 0.55;
+}
+#inventoryPanel .inv-cell.on.mx > .key { color: #fff3c0; }
+#inventoryPanel .inv-tile.mx > .nm {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  display: none;
+}
+#inventoryPanel .inv-tile.mx > .tag {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  min-width: 17px;
+  padding: 4px 3px 4px 5px;
+  font-size: 8px;
+  line-height: 1;
+  text-align: center;
+  color: #1c2a0c;
+  background: #9ee874;
+  box-shadow: 0 0 0 2px #07080c, inset -2px -2px 0 #3f9440, inset 2px 2px 0 #d7ffb8;
+}
+#inventoryPanel .inv-tile:not(.packed) > .tag { display: none; }
+#inventoryPanel .inv-tile:not(.packed) > canvas.icon { opacity: 0.88; }
+.inv-cell:hover { filter: brightness(1.2); }
+.inv-cell:active { transform: translateY(2px); }
+.inv-cell:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.inv-cell.dragging { opacity: 0.45; }
+.inv-cell.drop { outline: 3px dashed var(--gold); outline-offset: 3px; filter: brightness(1.3); }
+
+/* ---------------------------------------------------------------- detail card (floats over the scene) */
+#invDetail {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 300px;
+  max-width: calc(100% - 32px);
+  max-height: none;
+  margin: 0;
+  padding: 18px 18px 16px;
+  display: block;
+  overflow: visible;
+}
+.inv-detail-head { display: flex; align-items: center; gap: 12px; }
+.inv-detail-head b { font-size: 8px; font-weight: 400; line-height: 1.6; letter-spacing: 1px; color: var(--gold); text-shadow: 2px 2px 0 #07080c; }
+.inv-detail-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; background: #0b0d12; box-shadow: inset 3px 3px 0 #06070a, inset -3px -3px 0 #2a303c, 0 0 0 3px #07080c; }
+.inv-detail-icon canvas { width: 32px; height: 32px; image-rendering: pixelated; image-rendering: crisp-edges; }
+#invDetailDesc { margin: 12px 0; font-size: 8px; line-height: 1.9; color: #d3dae7; text-shadow: 2px 2px 0 #07080c; min-height: 4.3em; }
+.inv-stats { display: grid; gap: 7px; margin-bottom: 14px; }
+.inv-stat { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 8px; color: #8a93a6; text-shadow: 2px 2px 0 #07080c; }
+.inv-stat em { display: flex; gap: 3px; }
+.inv-stat i { width: 15px; height: 9px; background: #1a1e27; box-shadow: 0 0 0 2px #07080c; }
+.inv-stat i.on { background: var(--gold); box-shadow: 0 0 0 2px #07080c, inset 0 -3px 0 #c47a17; }
+#invToggle { display: block; width: 100%; padding: 14px 10px; text-align: center; }
+#invToggle:disabled { cursor: not-allowed; filter: grayscale(0.7) brightness(0.7); }
+#invToggle.remove { color: #ffd9d2; }
+
+#invUi .inv-foot { margin-top: 0; padding: 14px 12px 10px; gap: 12px; flex: none; }
+#invUi .inv-foot .settings-btn { flex: 1 1 0; padding: 14px 8px; text-align: center; white-space: nowrap; }
+
+.inv-hint {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 8px;
+  line-height: 1;
+  color: var(--ink);
+  background: rgba(7, 9, 13, 0.6);
+  box-shadow: 0 0 0 3px #07080c;
+  text-shadow: 2px 2px 0 #07080c;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- small screens */
+@media (max-width: 1199px) {
+  #invDetail { width: 230px; }
+  #invDetailDesc, #invStats { display: none; }
+}
+@media (max-width: 819px) {
+  #invDetail { left: 8px; right: 8px; top: 8px; width: auto; max-width: none; padding: 12px 14px; }
+  #invDetail .inv-detail-head { margin-bottom: 10px; }
+  #invUi { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; height: min(46vh, 430px); }
+  .inv-hint { display: none; }
+  .inv-grid { --cell: clamp(64px, 12vw, 80px); }
+}
+@media (max-height: 700px) and (min-width: 820px) {
+  .inv-grid { --cell: 60px; }
+  #inventoryPanel .inv-cell > canvas.icon { width: 48px; height: 48px; }
+}

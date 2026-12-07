@@ -1,0 +1,78 @@
+/* ------------------------------------------------------------------ SMASHDOWN multiplayer UI */
+.mp-hud { position: fixed; inset: 0; pointer-events: none; z-index: 40; display: none; font-family: "Press Start 2P", ui-monospace, monospace; font-size: 9px; line-height: 1.6; color: #f2f4f8; text-shadow: 2px 2px 0 #0b0c11; }
+body.mp-on .mp-hud { display: block; }
+.mp-top { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); padding: 6px 12px; background: rgba(11, 12, 17, 0.72); border: 3px solid #3b4254; color: #aab3c5; white-space: nowrap; }
+.mp-self { position: absolute; left: 12px; top: 124px; width: 220px; display: flex; flex-direction: column; gap: 6px; padding: 10px; background: rgba(11, 12, 17, 0.72); border: 3px solid #3b4254; }
+.mp-hp { display: flex; align-items: center; gap: 8px; }
+.mp-hp b { font-weight: 400; min-width: 28px; text-align: right; color: #f2f4f8; }
+.mp-hpbar { flex: 1; height: 14px; background: #0b0c11; border: 3px solid #5b6478; padding: 1px; }
+.mp-hpbar i { display: block; height: 100%; width: 100%; transition: width 0.15s; }
+.mp-pvp { padding: 4px 8px; border: 3px solid #3b4254; color: #aab3c5; text-align: center; }
+.mp-pvp.on { color: #fff3c0; background: #8a2a1f; border-color: #ff7a5a; }
+.mp-combat { display: none; padding: 4px 8px; text-align: center; color: #fff; background: #c1281c; border: 3px solid #ffb09a; animation: mpPulse 0.5s steps(2, end) infinite; }
+.mp-combat.on { display: block; }
+.mp-keys { font-size: 7px; line-height: 1.9; color: #7f8aa0; }
+@keyframes mpPulse { 50% { background: #7a140d; } }
+.mp-feed { position: absolute; left: 12px; bottom: 110px; width: min(430px, 60vw); display: flex; flex-direction: column; gap: 4px; }
+.mp-toast { padding: 5px 8px; background: rgba(11, 12, 17, 0.72); border-left: 4px solid #5b6478; color: #dfe5f1; font-size: 8px; transition: opacity 0.6s; }
+.mp-toast.good { border-color: #8ef08a; }
+.mp-toast.bad { border-color: #ff6a55; color: #ffd0c8; }
+.mp-toast.vote { border-color: #ffd84a; color: #ffe9a8; }
+.mp-toast.out { opacity: 0; }
+.mp-vote { position: absolute; left: 50%; top: 54px; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 6px; min-width: 360px; max-width: 92vw; padding: 10px 14px; background: rgba(32, 26, 8, 0.9); border: 3px solid #ffd84a; text-align: center; }
+.mp-vote.on { display: flex; }
+.mp-vote-title { color: #ffd84a; font-size: 10px; }
+.mp-vote-info { color: #dfe5f1; font-size: 7px; }
+.mp-vote-btns { display: flex; gap: 10px; }
+body.playing .mp-vote .mp-btn { pointer-events: none; }
+body:not(.playing) .mp-vote, body:not(.playing) .mp-death { pointer-events: auto; }
+.mp-board { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); display: none; min-width: 420px; max-width: 92vw; padding: 12px 16px; background: rgba(11, 12, 17, 0.9); border: 3px solid #5b6478; }
+.mp-board.on { display: block; }
+.mp-board-title { color: #ffd84a; text-align: center; margin-bottom: 8px; }
+.mp-prow { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 8px; }
+.mp-dot { width: 10px; height: 10px; flex: none; border: 2px solid #0b0c11; display: inline-block; }
+.mp-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-pstat { color: #aab3c5; font-size: 7px; white-space: nowrap; }
+.mp-tags { position: absolute; inset: 0; overflow: hidden; }
+.mp-tag { position: absolute; left: 0; top: 0; display: none; text-align: center; will-change: transform; }
+.mp-tag-name { display: block; font-size: 9px; padding: 2px 5px; background: rgba(11, 12, 17, 0.6); }
+.mp-tag.pvp .mp-tag-name::after { content: " \2694"; color: #ff7a5a; }
+.mp-tag.combat .mp-tag-name { outline: 2px solid #ff4a3a; }
+.mp-tag-bar { width: 64px; height: 7px; margin: 3px auto 0; background: #0b0c11; border: 2px solid #0b0c11; }
+.mp-tag-bar i { display: block; height: 100%; width: 100%; }
+.mp-hitmark { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; opacity: 0; background:
+  linear-gradient(45deg, transparent 44%, #fff 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, #fff 44% 56%, transparent 56%); }
+.mp-hitmark.kill { filter: drop-shadow(0 0 3px #f33); background:
+  linear-gradient(45deg, transparent 44%, #ff4a3a 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, #ff4a3a 44% 56%, transparent 56%); }
+.mp-dmg { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at center, rgba(255, 30, 20, 0.05) 30%, rgba(190, 10, 10, 0.75) 100%); }
+.mp-death { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(60, 4, 4, 0.5); }
+.mp-death.on { display: flex; }
+.mp-death h2 { margin: 0; font-size: 34px; font-weight: 400; color: #ff5a4a; }
+.mp-death p { margin: 0; color: #ffd0c8; font-size: 10px; }
+
+.mp-btn { font: inherit; font-size: 9px; color: #f2f4f8; background: #1b1f2a; border: 3px solid #5b6478; padding: 10px 12px; cursor: pointer; pointer-events: auto; text-shadow: 2px 2px 0 #0b0c11; }
+.mp-btn:hover { border-color: #ffd84a; color: #ffd84a; }
+.mp-btn.go { background: #1f5a2a; border-color: #8ef08a; }
+.mp-btn.bad { background: #6a2018; border-color: #ff7a5a; }
+.mp-btn.sel { outline: 3px solid #fff; }
+.mp-btn.big { font-size: 13px; padding: 14px 20px; pointer-events: auto; }
+.mp-btn.locked { background: #2a2a2a; border-color: #777; color: #999; cursor: not-allowed; }
+
+.mp-modal { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5, 6, 10, 0.78); font-family: "Press Start 2P", ui-monospace, monospace; color: #f2f4f8; cursor: default; }
+.mp-modal.hidden, .hidden { display: none; }
+.mp-card { width: min(560px, 100%); max-height: 94vh; overflow: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; background: #1b1f2a; border: 4px solid #5b6478; box-shadow: 0 0 0 4px #07080c; font-size: 9px; line-height: 1.7; }
+.mp-card h2 { margin: 0; font-size: 18px; font-weight: 400; color: #ffd84a; text-align: center; }
+.mp-lobby { display: flex; flex-direction: column; gap: 12px; }
+.mp-field { display: flex; flex-direction: column; gap: 6px; color: #aab3c5; font-size: 8px; }
+.mp-input { font: inherit; font-size: 12px; padding: 10px; color: #fff; background: #0b0c11; border: 3px solid #5b6478; outline: none; text-transform: uppercase; }
+.mp-input:focus { border-color: #ffd84a; }
+.mp-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.mp-status { margin: 0; min-height: 14px; color: #8ef08a; font-size: 8px; }
+.mp-status.bad { color: #ff8a7a; }
+.mp-live { display: flex; flex-direction: column; gap: 12px; }
+.mp-live-head { margin: 0; color: #8fd6ff; }
+.mp-list { display: flex; flex-direction: column; padding: 8px 10px; background: #0b0c11; border: 3px solid #3b4254; max-height: 220px; overflow: auto; }
+.mp-help { margin: 0; color: #7f8aa0; font-size: 7px; line-height: 2; }
+.mp-help b { color: #ffd84a; font-weight: 400; }
+#mpBtn svg.px-ico { width: 18px; height: 18px; }
+.mp-card .hidden, .mp-modal.hidden { display: none !important; }
